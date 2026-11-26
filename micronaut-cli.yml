@@ -1,0 +1,6 @@
+applicationType: cli
+defaultPackage: com.michaeleisemann.fosh
+testFramework: junit
+sourceLanguage: java
+buildTool: gradle
+features: [ app-name, gitignore, gradle, http-client-test, java, junit, logback, micronaut-build, micronaut-configuration-validation-gradle-plugin, picocli, picocli-java-application, picocli-junit, properties, readme, serialization-jackson, shade ]
