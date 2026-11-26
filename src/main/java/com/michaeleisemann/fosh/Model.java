@@ -11,4 +11,8 @@ public enum Model {
     Model(String modelSlug) {
         slug = modelSlug;
     }
+
+    public String getSlug() {
+        return slug;
+    }
 }

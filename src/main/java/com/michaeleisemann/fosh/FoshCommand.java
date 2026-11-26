@@ -1,15 +1,14 @@
 package com.michaeleisemann.fosh;
 
 import io.micronaut.configuration.picocli.MicronautFactory;
-import io.micronaut.configuration.picocli.PicocliRunner;
 import io.micronaut.context.ApplicationContext;
-import io.micronaut.context.ApplicationContextBuilder;
 import io.micronaut.context.env.Environment;
 import jakarta.inject.Inject;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
-import picocli.CommandLine.Parameters;
+
+import java.io.IOException;
 
 @Command(name = "fosh", description = "LLM harness",
         mixinStandardHelpOptions = true)
@@ -47,6 +46,13 @@ public class FoshCommand implements Runnable {
         // business logic here
         if (verbose) {
             System.out.println("Hi!");
+        }
+
+        try {
+            repl.loop(model);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+
         }
     }
 }
